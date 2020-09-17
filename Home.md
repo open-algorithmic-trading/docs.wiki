@@ -22,8 +22,7 @@ Basically, Open Trading process performs the following.
 ## 2. Persistence
 > open-trading-persistence
 * open-trading-persistence-postgresql
-* open-trading-persistence-redis
-* open-trading-persistence-mongodb
+* open-trading-persistence-s3
 
 ## 3. Data
 > open-trading-data
