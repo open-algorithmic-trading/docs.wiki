@@ -12,7 +12,7 @@ Basically, Open Trading process performs the following.
 
 # Modules
 
-> ### Modules and it's names are not final and we will be refining and redefining them in the days to come
+> ### Note: Modules and it's names are not that final and we will be refining and redefining them in the days to come
 
 ## 1. Boot
 > open-trading-boot
