@@ -149,7 +149,7 @@ _**Repo Style**_: Poly
 > **Parent:** Defines view spec
 * open-trading-view-core
 
-> **Children:** Implement the dependency
+> **Children:** Implement the parent
 * open-trading-view-platform
 * open-trading-view-simulator
 * open-trading-view-report
