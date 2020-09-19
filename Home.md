@@ -30,6 +30,7 @@ _**Repo Style**_: Poly
 * open-trading-tdameritrade
 * open-trading-tastyworks
 * open-trading-zerodha
+* open-trading-ibkr
 
 ## 2. Persistence (Dependency)
 _**Purpose**_: Persists data across the platform. <br>
