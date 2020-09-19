@@ -1,61 +1,156 @@
 # Open Trading
-Open Trading platform runs as a standalone Java process with a set of executors and listeners. It is scheduled to perform live trading during weekdays and perform backtesting during weekends.
+Open Trading platform runs as a standalone Java process with a set of executors and listeners. It performs trading during weekdays and performs backtesting during weekends.
 
 # Action!
 Basically, Open Trading process performs the following.
 1. Starts at market open
 2. Receives market data from a data provider
 3. Consumes or calculates market technicals
-4. Executes trades for intraday/short/long term, based on various market strategies on a virtual/real account
-5. Closes the positions, when SL (Stop Loss) or target is met
+4. Executes trades (on Stocks/Options) for intraday/short/long term, based on various market strategies on a virtual/real account
+5. Closes positions, when SL (Stop Loss) or target is met
 6. Calculates P/L and stores trade performance
+7. Performs backtesting
+8. Persists data and transactions
+9. Generates reports
+10. Sends notifications
 
 # Modules
 
 > Note: Modules and it's names are not that final and we will be refining and redefining them in the days to come
 
-## 1. Boot
-> open-trading-boot
-* open-trading-boot-alpaca
-* open-trading-boot-tdameritrade
-* open-trading-boot-tastyworks
-* open-trading-boot-zerodha
+## 1. Boot (Application/Process/Service)
+_**Purpose**_: Bootstraps Open Trading platform. <br>
+_**Repo Style**_: Poly
 
-## 2. Persistence
-> open-trading-persistence
+> **Parent:** Defines broker spec for Open Trading platform
+* open-trading-core
+
+> **Children:** Implement the parent
+* open-trading-alpaca
+* open-trading-tdameritrade
+* open-trading-tastyworks
+* open-trading-zerodha
+
+## 2. Persistence (Dependency)
+_**Purpose**_: Persists data across the platform. <br>
+_**Repo Style**_: Mono (Multi modules)
+
+> **Repo:**
+* open-trading-persistence
+
+> **Dependency:** Defines persistence spec
+* open-trading-persistence-core
+
+> **Dependents:** Implement the dependency
 * open-trading-persistence-postgresql
 * open-trading-persistence-s3
 
-## 3. Data
-> open-trading-data
-* open-trading-data-stocks
-* open-trading-data-options
+## 3. Data (Dependency)
+_**Purpose**_: Pulls market data from data providers. <br>
+_**Repo Style**_: Mono (Multi modules)
 
-## 4. Compute
-> open-trading-compute
+> **Repo:**
+* open-trading-data
 
-## 5. Analyzer
-> open-trading-analyzer
+> **Dependency:** Defines spec for connecting, streaming, requesting market data from data providers
+* open-trading-data-core
 
-## 6. Executor
-> open-trading-executor
+> **Dependents:** Implement the dependency
+* open-trading-data-finnhub
+* open-trading-data-yahoo
 
-## 7. Watchdog
-> open-trading-watchdog
+## 4. Compute (Dependency)
+_**Purpose**_: Computes market techicals required for technical analysis. <br>
+_**Repo Style**_: Mono
 
-## 8. Simulator
-> open-trading-simulator
+> **Repo:**
+* open-trading-compute
 
-## 9. Backtest
-> open-trading-backtest
+## 5. Analyzer (Dependency)
+_**Purpose**_: Analyzes market techicals and generates signals for opening trades. <br>
+_**Repo Style**_: Mono
 
-## 10. Report
-> open-trading-report
+> **Repo:**
+* open-trading-analyzer
 
-## 11. Mailer
-> open-trading-mailer
+## 6. Executor (Dependency)
+_**Purpose**_: Receives trade signals and opens/closes trades. <br>
+_**Repo Style**_: Mono
+
+> **Repo:**
+* open-trading-executor
+
+## 7. Watchdog (Dependency)
+_**Purpose**_: Tracks executed trades and generates signals for closing trades. <br>
+_**Repo Style**_: Mono
+
+> **Repo:**
+* open-trading-watchdog
+
+## 8. Simulator (Service)
+_**Purpose**_: Simulates market data <br>
+_**Repo Style**_: Mono
+
+> **Repo:**
+* open-trading-simulator
+
+## 9. Backtest (Process)
+_**Purpose**_: Processes historical data and backtests strategies. <br>
+_**Repo Style**_: Mono
+
+> **Repo:**
+* open-trading-backtest
+
+## 10. Report (Process/Service)
+_**Purpose**_: Processes persisted data and generates reports for visualizing trade performance. <br>
+_**Repo Style**_: Mono
+
+> **Repo:**
+* open-trading-report
+
+## 11. Mailer (Service)
+_**Purpose**_: Receives/Generates and sends notifications. <br>
+_**Repo Style**_: Mono (Multi modules)
+
+> **Repo:**
+* open-trading-mailer
+
+> **Dependency:** Defines mailer spec
+* open-trading-mailer-core
+
+> **Dependents:** Implement the dependency
 * open-trading-mailer-email
 * open-trading-mailer-sms
 
-## 12. Facade
-> open-trading-facade
+## 12. Aspect (Service)
+_**Purpose**_: Focuses on aspects like logging and auditing. <br>
+_**Repo Style**_: Mono
+
+> **Repo:**
+* open-trading-aspect
+
+## 13. Facade (Service)
+_**Purpose**_: Acts as a gateway between UI client and services. <br>
+_**Repo Style**_: Poly
+
+> **Parent:** Defines facade spec
+* open-trading-facade-core
+
+> **Children:** Implement the parent
+* open-trading-facade-boot
+* open-trading-facade-simulator
+* open-trading-facade-report
+* open-trading-facade-mailer
+
+## 14. UI (Client)
+_**Purpose**_: Interacts with services and helps controlling, managing and visualizing data and reports. <br>
+_**Repo Style**_: Poly
+
+> **Parent:** Defines view spec
+* open-trading-view-core
+
+> **Children:** Implement the dependency
+* open-trading-view-platform
+* open-trading-view-simulator
+* open-trading-view-report
+* open-trading-view-mailer
