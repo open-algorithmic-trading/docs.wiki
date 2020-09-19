@@ -66,49 +66,56 @@ _**Repo Style**_: Mono
 > **Repo:**
 * open-trading-compute
 
-## 5. Analyzer (Dependency)
-_**Purpose**_: Analyzes market techicals and generates signals for opening trades. <br>
+## 5. Strategy (Dependency)
+_**Purpose**_: Defines strategies. <br>
 _**Repo Style**_: Mono
 
 > **Repo:**
-* open-trading-analyzer
+* open-trading-strategy
 
-## 6. Executor (Dependency)
+## 6. Oracle (Dependency)
+_**Purpose**_: Analyzes market techicals. Executes strategies. Generates signals for opening trades. <br>
+_**Repo Style**_: Mono
+
+> **Repo:**
+* open-trading-oracle
+
+## 7. Executor (Dependency)
 _**Purpose**_: Receives trade signals and opens/closes trades. <br>
 _**Repo Style**_: Mono
 
 > **Repo:**
 * open-trading-executor
 
-## 7. Watchdog (Dependency)
+## 8. Watchdog (Dependency)
 _**Purpose**_: Tracks executed trades and generates signals for closing trades. <br>
 _**Repo Style**_: Mono
 
 > **Repo:**
 * open-trading-watchdog
 
-## 8. Simulator (Service)
+## 9. Simulator (Service)
 _**Purpose**_: Simulates market data <br>
 _**Repo Style**_: Mono
 
 > **Repo:**
 * open-trading-simulator
 
-## 9. Backtest (Process)
+## 10. Backtest (Process)
 _**Purpose**_: Processes historical data and backtests strategies. <br>
 _**Repo Style**_: Mono
 
 > **Repo:**
 * open-trading-backtest
 
-## 10. Report (Process/Service)
+## 11. Report (Process/Service)
 _**Purpose**_: Processes persisted data and generates reports for visualizing trade performance. <br>
 _**Repo Style**_: Mono
 
 > **Repo:**
 * open-trading-report
 
-## 11. Mailer (Service)
+## 12. Mailer (Service)
 _**Purpose**_: Receives/Generates and sends notifications. <br>
 _**Repo Style**_: Mono (Multi modules)
 
@@ -122,14 +129,14 @@ _**Repo Style**_: Mono (Multi modules)
 * open-trading-mailer-email
 * open-trading-mailer-sms
 
-## 12. Aspect (Service)
+## 13. Aspect (Service)
 _**Purpose**_: Focuses on aspects like logging and auditing. <br>
 _**Repo Style**_: Mono
 
 > **Repo:**
 * open-trading-aspect
 
-## 13. Facade (Service)
+## 14. Facade (Service)
 _**Purpose**_: Acts as a gateway between UI client and services. <br>
 _**Repo Style**_: Poly
 
@@ -142,7 +149,7 @@ _**Repo Style**_: Poly
 * open-trading-facade-report
 * open-trading-facade-mailer
 
-## 14. UI (Client)
+## 15. UI (Client)
 _**Purpose**_: Interacts with services and helps controlling, managing and visualizing data and reports. <br>
 _**Repo Style**_: Poly
 
