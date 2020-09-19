@@ -95,7 +95,7 @@ _**Repo Style**_: Mono
 * open-trading-watchdog
 
 ## 9. Simulator (Service)
-_**Purpose**_: Simulates market data <br>
+_**Purpose**_: Simulates market data. <br>
 _**Repo Style**_: Mono
 
 > **Repo:**
