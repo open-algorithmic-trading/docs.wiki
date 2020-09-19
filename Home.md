@@ -60,7 +60,7 @@ _**Repo Style**_: Mono (Multi modules)
 * open-trading-data-yahoo
 
 ## 4. Compute (Dependency)
-_**Purpose**_: Computes market techicals required for technical analysis. <br>
+_**Purpose**_: Computes market technicals required for technical analysis. <br>
 _**Repo Style**_: Mono
 
 > **Repo:**
@@ -74,7 +74,7 @@ _**Repo Style**_: Mono
 * open-trading-strategy
 
 ## 6. Oracle (Dependency)
-_**Purpose**_: Analyzes market techicals. Executes strategies. Generates signals for opening trades. <br>
+_**Purpose**_: Analyzes market technicals. Executes strategies. Generates signals for opening trades. <br>
 _**Repo Style**_: Mono
 
 > **Repo:**
@@ -101,7 +101,7 @@ _**Repo Style**_: Mono
 > **Repo:**
 * open-trading-simulator
 
-## 10. Backtest (Process)
+## 10. Backtest (Process/Service)
 _**Purpose**_: Processes historical data and backtests strategies. <br>
 _**Repo Style**_: Mono
 
@@ -129,7 +129,7 @@ _**Repo Style**_: Mono (Multi modules)
 * open-trading-mailer-email
 * open-trading-mailer-sms
 
-## 13. Aspect (Service)
+## 13. Aspect (Dependency)
 _**Purpose**_: Focuses on aspects like logging and auditing. <br>
 _**Repo Style**_: Mono
 
