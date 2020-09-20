@@ -155,10 +155,10 @@ _**Purpose**_: Interacts with services and helps controlling, managing and visua
 _**Repo Style**_: Poly
 
 > **Parent:** Defines view spec
-* open-trading-view-core
+* open-trading-glass-core
 
 > **Children:** Implement the parent
-* open-trading-view-platform
-* open-trading-view-simulator
-* open-trading-view-report
-* open-trading-view-mailer
+* open-trading-glass-platform
+* open-trading-glass-simulator
+* open-trading-glass-report
+* open-trading-glass-mailer
