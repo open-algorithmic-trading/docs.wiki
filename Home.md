@@ -22,7 +22,7 @@ Basically, Open Trading process performs the following.
 _**Purpose**_: Bootstraps Open Trading platform. <br>
 _**Repo Style**_: Poly
 
-> **Parent:** Defines broker spec for Open Trading platform
+> **Parent:** Defines spec for Open Trading platform
 * open-trading-core
 
 > **Children:** Implement the parent
