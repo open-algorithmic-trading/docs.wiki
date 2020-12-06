@@ -2,7 +2,7 @@
 OpenTrading platform runs as a standalone Java process with a set of executors and listeners. It performs trading during weekdays and performs backtesting during weekends.
 
 # Action!
-Basically, Open Trading process performs the following.
+Basically, OpenTrading process performs the following.
 1. Starts at market open
 2. Receives market data from a data provider
 3. Consumes or calculates market technicals
@@ -19,10 +19,10 @@ Basically, Open Trading process performs the following.
 > Note: Modules and it's names are not that final and we will be refining and redefining them in the days to come
 
 ## 1. Boot (Application/Process/Service)
-_**Purpose**_: Bootstraps Open Trading platform. <br>
+_**Purpose**_: Bootstraps OpenTrading platform. <br>
 _**Repo Style**_: Poly
 
-> **Parent:** Defines spec for Open Trading platform
+> **Parent:** Defines spec for OpeTrading platform
 * open-trading-core
 
 > **Children:** Implement the parent
