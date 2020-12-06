@@ -1,5 +1,5 @@
-# Open Trading
-Open Trading platform runs as a standalone Java process with a set of executors and listeners. It performs trading during weekdays and performs backtesting during weekends.
+# OpenTrading
+OpenTrading platform runs as a standalone Java process with a set of executors and listeners. It performs trading during weekdays and performs backtesting during weekends.
 
 # Action!
 Basically, Open Trading process performs the following.
